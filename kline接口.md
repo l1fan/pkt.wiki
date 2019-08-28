@@ -1,6 +1,6 @@
 # K线 API
 
-请求地址 `http://121.40.132.91`
+请求地址 `http://rest.bicoin.com.cn`
 
 ## 获取交易所列表
 GET `exchanges`  
