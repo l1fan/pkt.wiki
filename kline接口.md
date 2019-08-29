@@ -2,6 +2,12 @@
 
 请求地址 `http://rest.bicoin.com.cn`
 
+- [获取交易所列表](#获取交易所列表)
+- [获取交易对列表](#获取交易对列表)
+- [获取K线周期](#获取K线周期列表unstable)
+- [获取K线](#获取K线)
+- [获取量化K线](#获取量化K线)
+
 ## 获取交易所列表
 GET `exchanges`  
 无参数
@@ -23,7 +29,7 @@ GET `kline/period`
 GET `kline/{exchange}/{symbol}`  
 路径参数
 - `exchange` 交易所名， 可通过交易所列表获取
-- `symbol` 交易对，可通过交易对列表获取 如：`BTC-USD-this_week`,`BTC—USD-SWAP`
+- `symbol` 交易对，可通过交易对列表获取 如：`BTC-USD-交割日期`/`BTC-USD-this_week` ,`BTC—USD-SWAP`
 
 查询参数，均为可选
 - `period` k线周期，秒为单位。 默认60，即1分钟K线 可通过K线周期接口获取
