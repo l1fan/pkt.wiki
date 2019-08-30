@@ -21,6 +21,7 @@
 使用时调用 `ws://ws.bicoin.com.cn/okex`  
 支持订阅的频道 
 - 指数价格 `index/ticker`
+- 标记价格 `futures/mark_price`
 - 交割/永续价格 `futures/ticker` , `swap/ticker`
 - 交割/永续深度 `futures/depth5` , `swap/depth5`
 - 交割/永续K线 `futures/candle60s` ... `futures/candle604800s` , `swap/candle60s` ... `swap/candle604800s`
