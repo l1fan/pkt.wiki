@@ -88,6 +88,7 @@
 使用时调用 `ws://ws.bicoin.com.cn/ix`  
 目前仅支持订阅永续合约 `FUTURE_BTCUSD` ,`FUTURE_ETHUSD`, `FUTURE_EOSUSD`      
 订阅方式与官网不同, 建立连接后发送订阅信息`{"op":"subscribe","args":["ticker:FUTURE_BTCUSD", ...]}` , 取消订阅时`op`为`unsubscribe`
+- 标记价格 `ticker:MARKET_BTCUSD`
 - 价格 `ticker:FUTURE_BTCUSD`    
 - K线 `history/{period}:FUTURE_BTCUSD`  period参照官网
 - 深度 `orderbook:FUTURE_BTCUSD`
