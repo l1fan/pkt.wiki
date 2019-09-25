@@ -19,6 +19,7 @@
 - [BITMEX](#Bitmex)
 - [Huobi](#Huobi)
 - [IX](#IX)
+- [Bybit](#Bybit)
 
 ### OKEx
 官方文档接口 https://www.okex.me/docs/zh/#futures_ws-all
@@ -96,6 +97,21 @@
 - 交易 `deal:FUTURE_BTCUSD`
 
 > 可以通过http调用 `http://ws.bicoin.com.cn/api/ix?table=<订阅>` 获取最新一次数据
+
+### Bybit
+官方文档 https://github.com/bybit-exchange/bybit-official-api-docs/blob/master/zh_cn/websocket.md  
+
+使用时连接 `ws://ws.bicoin.com.cn/bybit`  
+目前仅支持订阅合约币种 `BTCUSD` ,`ETHUSD`, `EOSUSD`,`XRPUSD`    
+订阅时发送json字符串，取消订阅时`op`为`unsubscribe`. 如:
+```json
+{"op": "subscribe", "args": ["trade.BTCUSD"]}
+```
+订阅频道
+- 价格/标记/指数 `instrument`   如: `instrument.BTCUSD`   [返回值](https://github.com/bybit-exchange/bybit-official-api-docs/blob/master/zh_cn/websocket.md#instrument)
+- 深度 `orderBook25`    如: `orderBook25.BTCUSD`    [返回值](https://github.com/bybit-exchange/bybit-official-api-docs/blob/master/zh_cn/websocket.md#orderBook25)
+- K线 `kline`    如: `kline.BTCUSD.1m`     [参数和返回值](https://github.com/bybit-exchange/bybit-official-api-docs/blob/master/zh_cn/websocket.md#kline)
+- 交易 `trade`    如: `trade.BTCUSD`    [返回值](https://github.com/bybit-exchange/bybit-official-api-docs/blob/master/zh_cn/websocket.md#trade)
 
 ### BFX
 官网 https://www.bfx.nu/h5/index.html#/   > 没有文档,可以用开发者工具查看接口  
