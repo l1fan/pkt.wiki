@@ -108,7 +108,7 @@
 {"op": "subscribe", "args": ["trade.BTCUSD"]}
 ```
 订阅频道
-- 价格/标记/指数 `instrument`   如: `instrument.BTCUSD`   [返回值](https://github.com/bybit-exchange/bybit-official-api-docs/blob/master/zh_cn/websocket.md#instrument)
+- 价格/标记/指数 `instrument_info.100ms`   如: `instrument_info.100ms.BTCUSD`   [返回值](https://github.com/bybit-exchange/bybit-official-api-docs/blob/master/zh_cn/websocket.md#instrument_info)
 - 深度 `orderBook25`    如: `orderBook25.BTCUSD`    [返回值](https://github.com/bybit-exchange/bybit-official-api-docs/blob/master/zh_cn/websocket.md#orderBook25)
 - K线 `kline`    如: `kline.BTCUSD.1m`     [参数和返回值](https://github.com/bybit-exchange/bybit-official-api-docs/blob/master/zh_cn/websocket.md#kline)
 - 交易 `trade`    如: `trade.BTCUSD`    [返回值](https://github.com/bybit-exchange/bybit-official-api-docs/blob/master/zh_cn/websocket.md#trade)
