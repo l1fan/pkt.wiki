@@ -113,6 +113,9 @@
 - K线 `kline`    如: `kline.BTCUSD.1m`     [参数和返回值](https://github.com/bybit-exchange/bybit-official-api-docs/blob/master/zh_cn/websocket.md#kline)
 - 交易 `trade`    如: `trade.BTCUSD`    [返回值](https://github.com/bybit-exchange/bybit-official-api-docs/blob/master/zh_cn/websocket.md#trade)
 
+> 可以通过http调用 `http://ws.bicoin.com.cn/api/bybit?table=instrument_info.100ms.BTCUSD` 获取最新一次数据
+
+
 ### BFX
 官网 https://www.bfx.nu/h5/index.html#/   > 没有文档,可以用开发者工具查看接口  
 合约交易symbol接口 `https://www.bfx.nu/commonApi/partitions.do`
