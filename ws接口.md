@@ -20,6 +20,7 @@
 - [Huobi](#Huobi)
 - [IX](#IX)
 - [Bybit](#Bybit)
+- [BFX](#BFX)
 
 ### OKEx
 官方文档接口 https://www.okex.me/docs/zh/#futures_ws-all
@@ -108,20 +109,25 @@
 {"op": "subscribe", "args": ["trade.BTCUSD"]}
 ```
 订阅频道
-- 价格/标记/指数 `instrument_info.100ms`   如: `instrument_info.100ms.BTCUSD`   [返回值](https://github.com/bybit-exchange/bybit-official-api-docs/blob/master/zh_cn/websocket.md#instrument_info)
+- 价格/标记/指数 `instrument`   如: `instrument.BTCUSD`   [返回值](https://github.com/bybit-exchange/bybit-official-api-docs/blob/master/zh_cn/websocket.md#instrument)
 - 深度 `orderBook25`    如: `orderBook25.BTCUSD`    [返回值](https://github.com/bybit-exchange/bybit-official-api-docs/blob/master/zh_cn/websocket.md#orderBook25)
 - K线 `kline`    如: `kline.BTCUSD.1m`     [参数和返回值](https://github.com/bybit-exchange/bybit-official-api-docs/blob/master/zh_cn/websocket.md#kline)
 - 交易 `trade`    如: `trade.BTCUSD`    [返回值](https://github.com/bybit-exchange/bybit-official-api-docs/blob/master/zh_cn/websocket.md#trade)
 
-> 可以通过http调用 `http://ws.bicoin.com.cn/api/bybit?table=instrument_info.100ms.BTCUSD` 获取最新一次数据
+>可以通过http调用 http://ws.bicoin.com.cn/api/bybit?table=instrument_info.100ms.BTCUSD 获取最新一次数据
 
 
 ### BFX
-官网 https://www.bfx.nu/h5/index.html#/   > 没有文档,可以用开发者工具查看接口  
-合约交易symbol接口 `https://www.bfx.nu/commonApi/partitions.do`
+[文档](https://note.youdao.com/ynoteshare1/index.html?id=fdabc1094b555daa1e2efc7b50b18676&type=note)  
+    
+使用时连接 `ws://ws.bicoin.com.cn/bfx`    
+订阅时发送json字符串，只支持合约, 取消订阅时将 `sub` 改为 `unsub`  
+- 价格/指数 `{"sub":"trade.contract.btc"}` 交易对只有btc, 返回的订阅数据里`tickersdata` 字段里有所有币种的价格和指数
+    + 交易对及名称接口 `GET https://www.bfx.nu/commonApi/symbols.do?type=contract`
+    + 资金费率 `GET https://www.bfx.nu/fundingFeeRateApi/singleFeeRate.do?symbol=btc`
+    + 价格api接口 `GET https://www.bfx.nu/futuresApi/tickersData.do?type=contract&symbol=btc`   
+      返回值`data`里是一*字符串*， 如果不传`type`,`symbol`参数则返回是和`tickerdata`一样的内容
+- 深度 `{"sub":"market.{symbol}.depth.step0"}`  
+- K线 `{"sub":"kline.contract.{symbol}.{period}"}`  `period`值查看文档
 
-使用时调用 `ws://ws.bicoin.com.cn/bfx`    
-订阅，只支持合约
-- 价格，深度，交易 `{"sub":"trade.contract.{symbol}"}`  eg: `{"sub":"trade.contract.btc"}`
-  返回的数据里有价格，深度，交易数据。 取消订阅时将 `sub` 改为 `unsub`
-- K线 `{"sub":"kline.contract.{symbol}.{period}"}`  K线有四个`period`可选 `5min`,`15min`,`1hour`,`4hour`,`1day`
+>可以通过http调用 http://ws.bicoin.com.cn/api/bfx?table=market.btc.depth.step0 获取最新一次数据
