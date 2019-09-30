@@ -123,10 +123,11 @@
 使用时连接 `ws://ws.bicoin.com.cn/bfx`    
 订阅时发送json字符串，只支持合约, 取消订阅时将 `sub` 改为 `unsub`  
 - 价格/指数 `{"sub":"trade.contract.btc"}` 交易对只有btc, 返回的订阅数据里`tickersdata` 字段里有所有币种的价格和指数
-    + 交易对及名称接口 `GET https://www.bfx.nu/commonApi/symbols.do?type=contract`
+    + 交易对接口 `GET https://www.bfx.nu/commonApi/symbols.do?type=contract`
     + 资金费率 `GET https://www.bfx.nu/fundingFeeRateApi/singleFeeRate.do?symbol=btc`
     + 价格api接口 `GET https://www.bfx.nu/futuresApi/tickersData.do?type=contract&symbol=btc`   
       返回值`data`里是一*字符串*， 如果不传`type`,`symbol`参数则返回是和`tickerdata`一样的内容
+    + [其他接口](https://www.bfx.nu/news/otherdo.do?id=167)
 - 深度 `{"sub":"market.{symbol}.depth.step0"}`  
 - K线 `{"sub":"kline.contract.{symbol}.{period}"}`  `period`值查看文档
 
