@@ -114,7 +114,7 @@
 - K线 `kline`    如: `kline.BTCUSD.1m`     [参数和返回值](https://github.com/bybit-exchange/bybit-official-api-docs/blob/master/zh_cn/websocket.md#kline)
 - 交易 `trade`    如: `trade.BTCUSD`    [返回值](https://github.com/bybit-exchange/bybit-official-api-docs/blob/master/zh_cn/websocket.md#trade)
 
->可以通过http调用 http://ws.bicoin.com.cn/api/bybit?table=instrument_info.100ms.BTCUSD 获取最新一次数据
+>可以通过http调用 `http://ws.bicoin.com.cn/api/bybit?table=instrument_info.100ms.BTCUSD` 获取最新一次数据
 
 
 ### BFX
@@ -130,4 +130,4 @@
 - 深度 `{"sub":"market.{symbol}.depth.step0"}`  
 - K线 `{"sub":"kline.contract.{symbol}.{period}"}`  `period`值查看文档
 
->可以通过http调用 http://ws.bicoin.com.cn/api/bfx?table=market.btc.depth.step0 获取最新一次数据
+>可以通过http调用 `http://ws.bicoin.com.cn/api/bfx?table=market.btc.depth.step0` 获取最新一次数据
