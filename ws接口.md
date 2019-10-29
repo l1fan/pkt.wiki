@@ -26,14 +26,17 @@
 官方文档接口 https://www.okex.me/docs/zh/#futures_ws-all
 
 使用时调用 `ws://ws.bicoin.com.cn/okex`  
-订阅格式与官方一致 eg:`{"op":"subscribe","args":["futures/ticker:BTC-USD-190927","swap/trade:BTC-USD-SWAP"]}`,取消订阅`op`为`unsubscribe`     
+订阅格式与官方一致,取消订阅`op`为`unsubscribe`  
+```
+{"op":"subscribe","args":["futures/ticker:BTC-USD-190927","swap/trade:BTC-USD-SWAP"]}
+```   
 支持订阅的频道 
 - 指数价格 `index/ticker`
-- 标记价格 `futures/mark_price`
-- 交割/永续价格 `futures/ticker` , `swap/ticker`
-- 交割/永续深度 `futures/depth5` , `swap/depth5`
-- 交割/永续K线 `futures/candle60s` ... `futures/candle604800s` , `swap/candle60s` ... `swap/candle604800s`
-- 交割/永续交易 `futures/trade` , `swap/trade`
+- 标记价格 `futures/mark_price` [返回](https://www.okex.me/docs/zh/#futures_ws-mark)
+- 交割/永续价格 `futures/ticker` , `swap/ticker`   [返回格式](https://www.okex.me/docs/zh/#futures_ws-ticker)
+- 交割/永续深度 `futures/depth5` , `swap/depth5`  [返回](https://www.okex.me/docs/zh/#futures_ws-depth5)
+- 交割/永续K线 `futures/candle60s` ... `futures/candle604800s` , `swap/candle60s` ... `swap/candle604800s`  [参数及返回](https://www.okex.me/docs/zh/#futures_ws-candel)
+- 交割/永续交易 `futures/trade` , `swap/trade`   [返回](https://www.okex.me/docs/zh/#futures_ws-trade)
 
 > 可以通过http调用 `http://ws.bicoin.com.cn/api/okex?table=futures/ticker:BTC-USD-190927` 获取最新一次数据
 
@@ -89,15 +92,21 @@
 
 使用时调用 `ws://ws.bicoin.com.cn/ix`  
 目前仅支持订阅永续合约 `FUTURE_BTCUSD` ,`FUTURE_ETHUSD`, `FUTURE_EOSUSD`      
-订阅方式与官网不同, 建立连接后发送订阅信息`{"op":"subscribe","args":["ticker:FUTURE_BTCUSD", ...]}` , 取消订阅时`op`为`unsubscribe`
+订阅方式与官网不同, 建立连接后发送如下订阅信息，取消订阅时`op`为`unsubscribe`
+```json
+{"op":"subscribe","args":["ticker:FUTURE_BTCUSD", ...]}
+```
+支持订阅
 - 资金费率 `fee:FUTURE_BTCUSD`
-- 标记价格 `ticker:MARKET_BTCUSD`
-- 价格 `ticker:FUTURE_BTCUSD`    
-- K线 `history/{period}:FUTURE_BTCUSD`  period参照官网
-- 深度 `orderbook:FUTURE_BTCUSD`
-- 交易 `deal:FUTURE_BTCUSD`
+- 标记价格 `ticker:MARKET_BTCUSD`  
+- 价格 `ticker:FUTURE_BTCUSD`    [返回值](https://github.com/sonsea/ix-API-Docs/blob/master/quotes_websocket_api.md#%E6%8A%A5%E4%BB%B7%E9%A2%91%E9%81%93)
+- K线 `history/{period}:FUTURE_BTCUSD`  [参数及返回值](https://github.com/sonsea/ix-API-Docs/blob/master/quotes_websocket_api.md#%E5%91%A8%E6%9C%9F%E9%A2%91%E9%81%93)
+- 深度 `orderbook:FUTURE_BTCUSD`  [返回值](https://github.com/sonsea/ix-API-Docs/blob/master/quotes_websocket_api.md#%E8%AE%A2%E5%8D%95%E9%A2%91%E9%81%93)
+- 交易 `deal:FUTURE_BTCUSD`   [返回值](https://github.com/sonsea/ix-API-Docs/blob/master/quotes_websocket_api.md#%E6%88%90%E4%BA%A4%E9%A2%91%E9%81%93)
 
-> 可以通过http调用 `http://ws.bicoin.com.cn/api/ix?table=<订阅>` 获取最新一次数据
+> GET `http://ws.bicoin.com.cn/api/ix?table=<订阅>` 获取最新一次数据,`table`参数为ws相应的订阅    
+> GET `http://ws.bicoin.com.cn/api/ix?table=change24h` 获取所有交易对24小时涨跌幅，返回值 `symbol`:交易对，`name`:交易对名,`change`:24小时涨跌幅    
+
 
 ### Bybit
 官方文档 https://github.com/bybit-exchange/bybit-official-api-docs/blob/master/zh_cn/websocket.md  
@@ -114,7 +123,7 @@
 - K线 `kline`    如: `kline.BTCUSD.1m`     [参数和返回值](https://github.com/bybit-exchange/bybit-official-api-docs/blob/master/zh_cn/websocket.md#kline)
 - 交易 `trade`    如: `trade.BTCUSD`    [返回值](https://github.com/bybit-exchange/bybit-official-api-docs/blob/master/zh_cn/websocket.md#trade)
 
->可以通过http调用 `http://ws.bicoin.com.cn/api/bybit?table=instrument_info.100ms.BTCUSD` 获取最新一次数据
+> GET `http://ws.bicoin.com.cn/api/bybit?table=instrument_info.100ms.BTCUSD` 获取最新一次数据, `table`参数为ws相应的订阅      
 
 
 ### BFX
@@ -123,12 +132,12 @@
 使用时连接 `ws://ws.bicoin.com.cn/bfx`    
 订阅时发送json字符串，只支持合约, 取消订阅时将 `sub` 改为 `unsub`  
 - 价格/指数 `{"sub":"trade.contract.btc"}` 交易对只有btc, 返回的订阅数据里`tickersdata` 字段里有所有币种的价格和指数
-    + 交易对接口 `GET https://www.bfx.nu/commonApi/symbols.do?type=contract`
+    + 交易对及名称接口 `GET https://www.bfx.nu/commonApi/symbols.do?type=contract`
     + 资金费率 `GET https://www.bfx.nu/fundingFeeRateApi/singleFeeRate.do?symbol=btc`
     + 价格api接口 `GET https://www.bfx.nu/futuresApi/tickersData.do?type=contract&symbol=btc`   
       返回值`data`里是一*字符串*， 如果不传`type`,`symbol`参数则返回是和`tickerdata`一样的内容
-    + [其他接口](https://www.bfx.nu/news/otherdo.do?id=167)
 - 深度 `{"sub":"market.{symbol}.depth.step0"}`  
 - K线 `{"sub":"kline.contract.{symbol}.{period}"}`  `period`值查看文档
 
->可以通过http调用 `http://ws.bicoin.com.cn/api/bfx?table=market.btc.depth.step0` 获取最新一次数据
+> GET `http://ws.bicoin.com.cn/api/bfx?table=market.btc.depth.step0` 获取最新一次数据，`table`参数为ws相应的订阅     
+> GET `http://ws.bicoin.com.cn/api/bfx?table=change24h` 获取所有交易对24小时涨跌幅，返回值 `symbol`:交易对，`name`:交易对名,`change`:24小时涨跌幅     
