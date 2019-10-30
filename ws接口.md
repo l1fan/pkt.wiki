@@ -139,5 +139,6 @@
 - 深度 `{"sub":"market.{symbol}.depth.step0"}`  
 - K线 `{"sub":"kline.contract.{symbol}.{period}"}`  `period`值查看文档
 
-> GET `http://ws.bicoin.com.cn/api/bfx?table=market.btc.depth.step0` 获取最新一次数据，`table`参数为ws相应的订阅     
+> GET `http://ws.bicoin.com.cn/api/bfx?table=market.btc.depth.step0` 获取最新一次数据，`table`参数为ws相应的订阅    
+> GET `http://ws.bicoin.com.cn/api/bfx?table=singleFeeRate.btc`  获取币种资金费率     
 > GET `http://ws.bicoin.com.cn/api/bfx?table=change24h` 获取所有交易对24小时涨跌幅，返回值 `symbol`:交易对，`name`:交易对名,`change`:24小时涨跌幅     
