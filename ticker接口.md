@@ -1,5 +1,5 @@
 ## 获取最新价格
-服务器地址 `http://`  
+服务器地址 `http://rest.bicoin.com.cn/onlykey`  
 
 ## API
 - [最新价格](#获取最新价格和onlykey)
