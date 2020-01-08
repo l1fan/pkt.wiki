@@ -18,6 +18,7 @@
 - [OKEx](#OKEx)
 - [BITMEX](#Bitmex)
 - [Huobi](#Huobi)
+- [Binance](#Binance)
 - [IX](#IX)
 - [Bybit](#Bybit)
 - [BFX](#BFX)
