@@ -25,7 +25,7 @@
 ### OKEx
 官方文档接口 https://www.okex.me/docs/zh/#futures_ws-all
 
-使用时调用 `ws://ws.bicoin.com.cn/okex`  
+使用时调用 `wss://ws.bicoin.com.cn/okex`  
 订阅格式与官方一致,取消订阅`op`为`unsubscribe`  
 ```
 {"op":"subscribe","args":["futures/ticker:BTC-USD-190927","swap/trade:BTC-USD-SWAP"]}
@@ -44,7 +44,7 @@
 ### Bitmex
 官方文档 https://www.bitmex.com/app/apiOverview
 
-使用时调用 `ws://ws.bicoin.com.cn/bitmex`  
+使用时调用 `wss://ws.bicoin.com.cn/bitmex`  
 订阅格式
 ```json
 {"op":"subscribe","args":["orderBook10:XBTUSD"]}
@@ -60,7 +60,7 @@
 ### Huobi
 官方文档 https://huobiapi.github.io/docs/spot/v1/cn/#websocket
 
-使用时调用 `ws://ws.bicoin.com.cn/huobi`  
+使用时调用 `wss://ws.bicoin.com.cn/huobi`  
 订阅格式
 ```json
 {"sub": "market.btccny.kline.1min","id": "id1"}
@@ -75,17 +75,25 @@
 > 可以通过http调用 `http://ws.bicoin.com.cn/api/huobi?table=<订阅>` 获取最新一次数据
 
 ### Binance
-官方文档 https://github.com/binance-exchange/binance-official-api-docs/blob/master/web-socket-streams_CN.md
+官方文档 https://binance-docs.github.io/apidocs/spot/cn/#185368440e    
 
-使用时调用 `ws://ws.bicoin.com.cn/binance?streams=`  
+使用时调用 合约`wss://ws.bicoin.com.cn/fbinance` 支持订阅交易对`BTCUSDT` `ETHUSDT` `EOSUSDT` `XRPUSDT`  
+使用时调用 现货`wss://ws.bicoin.com.cn/binance`(暂停)   
+订阅格式, 取消订阅时`method`为`UNSUBSCRIBE`
+```
+{"method": "SUBSCRIBE","params":["btcusdt@aggTrade","btcusdt@depth5"]}
+```
+
 支持订阅
-- `<symbol>@miniTicker`
-- `<symbol>@depth5`
+- 标记价格 `<symbol>@markPrice` [返回值](https://binance-docs.github.io/apidocs/futures/cn/#2feac0b7e2)
+- 交易价格`<symbol>@aggTrade` [返回值](https://binance-docs.github.io/apidocs/futures/cn/#b14c7e3649)
+- 5档深度 `<symbol>@depth5` [返回值](https://binance-docs.github.io/apidocs/futures/cn/#6ae7c2b506)
+- K线 `<symbol>@kline_<interval>` [参数及返回值](https://binance-docs.github.io/apidocs/futures/cn/#k)
 
 ### Bibox
 官方文档 https://github.com/Biboxcom/API_Docs/wiki/WS_API_Reference
 
-使用时调用 `ws://ws.bicoin.com.cn/bibox`  
+使用时调用 `wss://ws.bicoin.com.cn/bibox`  
 支持订阅
 - 价格 `bibox_sub_spot_$pair_ticker`
 - 深度 `bibox_sub_spot_$pair_depth`
@@ -98,7 +106,7 @@
 ### IX
 官方文档 https://github.com/sonsea/ix-API-Docs/blob/master/quotes_websocket_api.md
 
-使用时调用 `ws://ws.bicoin.com.cn/ix`  
+使用时调用 `wss://ws.bicoin.com.cn/ix`  
 目前仅支持订阅永续合约 `FUTURE_BTCUSD` ,`FUTURE_ETHUSD`, `FUTURE_EOSUSD`      
 订阅方式与官网不同, 建立连接后发送如下订阅信息，取消订阅时`op`为`unsubscribe`
 ```json
@@ -119,7 +127,7 @@
 ### Bybit
 官方文档 https://github.com/bybit-exchange/bybit-official-api-docs/blob/master/zh_cn/websocket.md  
 
-使用时连接 `ws://ws.bicoin.com.cn/bybit`  
+使用时连接 `wss://ws.bicoin.com.cn/bybit`  
 目前仅支持订阅合约币种 `BTCUSD` ,`ETHUSD`, `EOSUSD`,`XRPUSD`    
 订阅时发送json字符串，取消订阅时`op`为`unsubscribe`. 如:
 ```json
@@ -137,7 +145,7 @@
 ### BFX
 [文档](https://note.youdao.com/ynoteshare1/index.html?id=fdabc1094b555daa1e2efc7b50b18676&type=note)  
     
-使用时连接 `ws://ws.bicoin.com.cn/bfx`    
+使用时连接 `wss://ws.bicoin.com.cn/bfx`    
 订阅时发送json字符串，只支持合约, 取消订阅时将 `sub` 改为 `unsub`  
 - 价格/指数 `{"sub":"trade.contract.btc"}` 交易对只有btc, 返回的订阅数据里`tickersdata` 字段里有所有币种的价格和指数
     + 交易对及名称接口 `GET https://www.bfx.nu/commonApi/symbols.do?type=contract`
