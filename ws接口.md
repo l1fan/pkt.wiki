@@ -91,6 +91,8 @@
 - 5档深度 `<symbol>@depth5` [返回值](https://binance-docs.github.io/apidocs/futures/cn/#6ae7c2b506)
 - K线 `<symbol>@kline_<interval>` [参数及返回值](https://binance-docs.github.io/apidocs/futures/cn/#k)
 
+> 可以通过http调用 `https://ws.bicoin.com.cn/api/fbinance?table=<symbol>@markPrice` 获取最新一次数据
+
 ### Bibox
 官方文档 https://github.com/Biboxcom/API_Docs/wiki/WS_API_Reference
 
