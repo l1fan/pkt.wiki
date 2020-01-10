@@ -78,7 +78,7 @@
 ### Binance
 官方文档 https://binance-docs.github.io/apidocs/spot/cn/#185368440e    
 
-使用时调用 合约`wss://ws.bicoin.com.cn/fbinance` 支持订阅交易对`BTCUSDT` `ETHUSDT` `EOSUSDT` `XRPUSDT`  
+使用时调用 合约`wss://ws.bicoin.com.cn/fbinance` 支持订阅交易对`btcusdt` `ethusdt` `bchusdt` `xrpusdt` `eosusdt`  
 使用时调用 现货`wss://ws.bicoin.com.cn/binance`(暂停)   
 订阅格式, 取消订阅时`method`为`UNSUBSCRIBE`
 ```
