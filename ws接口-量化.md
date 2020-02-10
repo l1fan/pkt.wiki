@@ -9,27 +9,27 @@
 
 ## 连接方式
 两种方式连接：
-+ ws连接： `ws://172.:10812`
-+ redis连接：  `redis://172.:6379`
++ ws连接： `ws://172.21.198.104:10812`
++ redis连接：  `redis://172.21.198.104:6379`
 
 ## 订阅
 ws订阅时发送如下json字符串, 取消订阅时`subscribe`改为`unsubscribe` 
 ```json
-{"op":"subscribe","chs":["okex:swap:depth:btc-usd"]}  
+{"op":"subscribe","chs":["okex:swap:depth:btcusd"]}  
 ``` 
 
 redis订阅时使用`subscirbe`命令，也可以`psubscribe`使用通配符来批量订阅
 ```
-redis-cli subscribe "okex:swap:depth:btc-usd"
+redis-cli subscribe "okex:swap:depth:btcusd"
 ```
 
 频道格式 `交易所:交易类型:频道:交易对` , 均为小写
 
-如 `okex:swap:depth:btc-usd` , `huobi:future:depth:btc-usd-thisweek`
+如 `okex:swap:depth:btcusd` , `huobi:thisweek:depth:btcusd`
 - 交易所： `okex`,`huobi`,`bybit`,`bitmex`
-- 交易类型： `futures`交割合约,`swap`永续合约,`spot`现货
+- 交易类型： `thisweek`当周合约，`nextweek`次周合约，`quarter`季度合约,`swap`永续合约,`spot`现货
 - 频道： `depth`深度,`trade` 交易
-- 交易对: `btc-usd`, `btc-usd-thisweek` 交易对后缀`thisweek`当周，`nextweek`次周，`quarter`季度
+- 交易对: `btcusd` ... 等 
 
 
 ## 返回
@@ -41,7 +41,7 @@ redis-cli subscribe "okex:swap:depth:btc-usd"
 - `ts` 返回数据时的时间，与`data`中的`ts`不同
 #### 深度数据
 ```json
-{"ch": "okex:futures:depth:btc-usd-thisweek",
+{"ch": "okex:quarter:depth:btcusd",
  "data": {"asks": [[10010.9800,10],[10011.3900,15]],"bids":[[9999.9101,1],[9992.3089,2]],  "ts": 1581144270041}, 
  "raw": "futures/depth:BTC-USD-200214",
  "ts": 1581144270041 }
