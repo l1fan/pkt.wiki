@@ -27,7 +27,7 @@ redis-cli subscribe "okex:swap:depth:btcusd"
 
 如 `okex:swap:depth:btcusd` , `huobi:thisweek:depth:btcusd`
 - 交易所： `okex`,`huobi`,`bybit`,`bitmex`
-- 交易类型： `thisweek`当周合约，`nextweek`次周合约，`quarter`季度合约,`swap`永续合约,`spot`现货
+- 交易类型： `quarter`季度合约,`swap`永续合约,`spot`现货
 - 频道： `depth`深度,`trade` 交易
 - 交易对: `btcusd` ... 等 
 
@@ -41,17 +41,29 @@ redis-cli subscribe "okex:swap:depth:btcusd"
 - `ts` 返回数据时的时间，与`data`中的`ts`不同
 #### 深度数据
 ```json
-{"ch": "okex:quarter:depth:btcusd",
+{
+ "ch": "okex:quarter:depth:btcusd",
  "data": {"asks": [[10010.9800,10],[10011.3900,15]],"bids":[[9999.9101,1],[9992.3089,2]],  "ts": 1581144270041}, 
  "raw": "futures/depth:BTC-USD-200214",
- "ts": 1581144270041 }
+ "ts": 1581144270041 
+}
 ```
 - `asks` 卖盘，包含`[价格,挂单量]`列表，按价格升序排列
 - `bids` 买盘，包含`[价格,挂单量]`列表，按价格降序排列
 - `ts` 深度数据时间戳
 
 #### 实时价格数据
-TODO
+```json
+{
+"ch": "okex:quarter:trade:btcusd",
+"data": [{"price": 10010, "vol": 100, "amt": 10000, "ts": 1581144270041}],
+"raw": "futures/trade:BTC-USD-200214",
+"ts": 1581144270041
+}
+```
+- `price` 最新交易价格
+- `vol` 交易量(张)
+- `amt` 交易金额(usd)
 
 
 ## 其他
