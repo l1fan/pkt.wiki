@@ -4,7 +4,9 @@
 + [订阅数据](#订阅)
 + [返回数据](#返回)
     - [深度](#深度数据)
-    - [实时价格](#)
+    - [实时价格](#实时价格数据)
+    - [指数价格](#指数价格)
+    - [资金费率](#资金费率)
 + [其他](#其他)
 
 ## 连接方式
@@ -27,8 +29,8 @@ redis-cli subscribe "okex:swap:depth:btcusd"
 
 如 `okex:swap:depth:btcusd` , `huobi:thisweek:depth:btcusd`
 - 交易所： `okex`,`huobi`,`bybit`,`bitmex`
-- 交易类型： `quarter`季度合约,`swap`永续合约,`spot`现货
-- 频道： `depth`深度,`trade` 交易
+- 交易类型： `index` 指数, `quarter` 季度合约,`swap` 永续合约,`spot` 现货
+- 频道： `depth` 深度,`trade` 交易
 - 交易对: `btcusd` ... 等 
 
 
@@ -65,5 +67,25 @@ redis-cli subscribe "okex:swap:depth:btcusd"
 - `vol` 交易量(张)
 - `amt` 交易金额(usd)
 
+#### 价格指数
+```json
+{
+"ch": "okex.index.ticker.btcusd",
+"data": {"price": 12, "ts": 1581144270041},
+}
+```
+- `price` 最新指数价格
+- `ts` 指数价格更新时间
+
+#### 资金费率
+```json
+{
+"ch": "okex.swap.funding.btcusd",
+"data": {"funding": 0.00022993, "estimated": 0.00019, "ts": 1581144270000}
+}
+```
+- `funding` 当前资金费率
+- `estimated` 下一期预测资金费率
+- `ts` 资金费率结算时间
 
 ## 其他
