@@ -13,8 +13,9 @@
 |---|---|---|---|---|
 |okex|o|o|o|o|
 |bybit|o|o|o|o|
-|huobi|o|o|x|x|
-|bitmex|x|x|x|x|
+|huobi|o|o|o|x|
+|bitmex|o|o|o|o|
+|fbinance|x|x|x|x|
 
 ## 连接方式
 两种方式连接：
