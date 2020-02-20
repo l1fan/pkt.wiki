@@ -9,13 +9,13 @@
     - [资金费率](#资金费率)
 + [其他](#其他)
 
-|  |深度|实时价格|指数价格|资金费率|
-|---|---|---|---|---|
-|okex|o|o|o|o|
-|bybit|o|o|o|o|
-|huobi|o|o|o|x|
-|bitmex|o|o|o|o|
-|fbinance|x|x|x|x|
+|  |深度|价格|指数|资金费率|备注|
+|---|---|---|---|---|---|
+|okex|o|o|o|o| 季度和永续|
+|bybit|o|o|o|o||
+|huobi|o|o|o|x||
+|bitmex|o|o|o|o|仅`btcusd`,`ethusd`|
+|fbinance|o|o|o|o|仅`btcusdt`,`ethusdt`,`eosusdt`,`bchusdt` |
 
 ## 连接方式
 两种方式连接：
@@ -79,7 +79,7 @@ redis-cli subscribe "okex:swap:depth:btcusd"
 ```json
 {
 "ch": "okex.index.ticker.btcusd",
-"data": {"price": 12, "ts": 1581144270041},
+"data": {"price": 12, "ts": 1581144270041}
 }
 ```
 - `price` 最新指数价格
