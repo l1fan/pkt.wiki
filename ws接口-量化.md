@@ -37,7 +37,7 @@ redis-cli subscribe "okex:swap:depth:btcusd"
 
 如 `okex:swap:depth:btcusd` , `huobi:thisweek:depth:btcusd`
 - 交易所： `okex`,`huobi`,`bybit`,`bitmex`
-- 交易类型： `index` 指数, `quarter` 季度合约,`swap` 永续合约,`spot` 现货
+- 交易类型： `index` 指数, `quarter` 季度合约,`bi_quarter`次季度,`swap` 永续合约,`spot` 现货
 - 频道： `depth` 深度,`trade` 交易
 - 交易对: `btcusd` ... 等 
 
