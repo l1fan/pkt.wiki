@@ -11,7 +11,7 @@
 
 |  |深度|价格|指数|资金费率|备注|
 |---|---|---|---|---|---|
-|okex|o|o|o|o| 季度和永续|
+|okex|o|o|o|o| 季度和永续, 现货`btcusdt`|
 |bybit|o|o|o|o||
 |huobi|o|o|o|x||
 |bitmex|o|o|o|o|仅`btcusd`,`ethusd`|
@@ -23,9 +23,9 @@
 + redis连接：  `redis://172.21.198.104:6379`
 
 ## 订阅
-ws订阅时发送如下json字符串, 取消订阅时`subscribe`改为`unsubscribe` 
+ws订阅时发送如下json字符串, `chs`数组批量订阅，取消订阅时`subscribe`改为`unsubscribe` 
 ```json
-{"op":"subscribe","chs":["okex:swap:depth:btcusd"]}  
+{"op":"subscribe","chs":["okex:swap:depth:btcusd","okex:swap:trade:btcusd"]}  
 ``` 
 
 redis订阅时使用`subscirbe`命令，也可以`psubscribe`使用通配符来批量订阅
