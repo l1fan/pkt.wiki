@@ -25,7 +25,7 @@
 ## 订阅
 ws订阅时发送如下json字符串, `chs`数组批量订阅，取消订阅时`subscribe`改为`unsubscribe` 
 ```json
-{"op":"subscribe","chs":["okex:swap:depth:btcusd","okex:swap:trade:btcusd"]}  
+{"op":"subscribe","chs":["okex:swap:depth:btcusd","bitmex:swap:trade:btcusd"]}  
 ``` 
 
 redis订阅时使用`subscirbe`命令，也可以`psubscribe`使用通配符来批量订阅
