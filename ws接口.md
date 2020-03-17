@@ -87,7 +87,7 @@
 
 支持订阅
 - 市场ticker `<symbol>@ticker` [返回值](https://binance-docs.github.io/apidocs/futures/cn/#ticker)
-- 最化挂章 `<symbol>@bookTicker` [返回值](https://binance-docs.github.io/apidocs/futures/cn/#symbol)
+- 最优挂单 `<symbol>@bookTicker` [返回值](https://binance-docs.github.io/apidocs/futures/cn/#symbol)
 - 标记价格 `<symbol>@markPrice` [返回值](https://binance-docs.github.io/apidocs/futures/cn/#2feac0b7e2)
 - 交易价格`<symbol>@aggTrade` [返回值](https://binance-docs.github.io/apidocs/futures/cn/#b14c7e3649)
 - 5档深度 `<symbol>@depth5` [返回值](https://binance-docs.github.io/apidocs/futures/cn/#6ae7c2b506)
