@@ -76,9 +76,9 @@
 > 可以通过http调用 `http://ws.bicoin.com.cn/api/huobi?table=<订阅>` 获取最新一次数据
 
 ### Binance
-官方文档 https://binance-docs.github.io/apidocs/spot/cn/#185368440e    
+官方文档 https://binance-docs.github.io/apidocs/futures/cn    
 
-使用时调用 合约`wss://ws.bicoin.com.cn/fbinance` 支持订阅交易对`btcusdt` `ethusdt` `bchusdt` `xrpusdt` `eosusdt`  
+使用时调用 合约`wss://ws.bicoin.com.cn/fbinance` 
 使用时调用 现货`wss://ws.bicoin.com.cn/binance`(暂停)   
 订阅格式, 取消订阅时`method`为`UNSUBSCRIBE`
 ```
@@ -86,6 +86,8 @@
 ```
 
 支持订阅
+- 市场ticker `<symbol>@ticker` [返回值](https://binance-docs.github.io/apidocs/futures/cn/#ticker)
+- 最化挂章 `<symbol>@bookTicker` [返回值](https://binance-docs.github.io/apidocs/futures/cn/#symbol)
 - 标记价格 `<symbol>@markPrice` [返回值](https://binance-docs.github.io/apidocs/futures/cn/#2feac0b7e2)
 - 交易价格`<symbol>@aggTrade` [返回值](https://binance-docs.github.io/apidocs/futures/cn/#b14c7e3649)
 - 5档深度 `<symbol>@depth5` [返回值](https://binance-docs.github.io/apidocs/futures/cn/#6ae7c2b506)
