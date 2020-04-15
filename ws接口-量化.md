@@ -13,9 +13,9 @@
 |---|---|---|---|---|---|
 |okex|o|o|o|o| 现货`btcusdt`|
 |bybit|o|o|o|o||
-|huobi|o|o|o|x||
+|huobi|o|o|o|o||
 |bitmex|o|o|o|o|仅`btcusd`,`ethusd`|
-|fbinance|o|o|o|o|仅`btcusdt`,`ethusdt`,`eosusdt`,`bchusdt` |
+|fbinance|o|o|o|o| 合约 `btcusdt`,`ethusdt` |
 
 ## 连接方式
 两种方式连接：
