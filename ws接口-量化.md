@@ -15,7 +15,7 @@
 |bybit|o|o|o|o|x|`btcusd`| |
 |huobi|o|o|o|o|`btcusdt`|`btcusd`||
 |bitmex|o|o|o|o|x|`btcusd`||
-|fbinance|o|o|o|o|o|`btcusdt`| 期货是金本位 |
+|fbinance|o|o|o|o|`btcusdt`|`btcusdt`| 期货是金本位 |
 |coinbase|x|o|x|x|`btcusd` |x| |
 |kraken|x|o|x|x| `btcusd` |x| |
 |bitstamp|x|o|x|x|`btcusd` |x| |
