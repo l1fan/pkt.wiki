@@ -11,11 +11,11 @@
 
 | 交易所 |深度|价格|指数|资金费率|现货|期货|备注|
 |---|---|---|---|---|---|---|---|
-|okex|o|o|o|o|`btcusdt`| `btcusd`| |
+|okex|o|o|o|o|`btcusdt`| `btcusd`/`btcusdt`| 期货币/金本位 |
 |bybit|o|o|o|o|x|`btcusd`| |
 |huobi|o|o|o|o|`btcusdt`|`btcusd`||
 |bitmex|o|o|o|o|x|`btcusd`||
-|fbinance|o|o|o|o|x|`btcusdt`| 期货是金本位 |
+|fbinance|o|o|o|o|o|`btcusdt`| 期货是金本位 |
 |coinbase|x|o|x|x|`btcusd` |x| |
 |kraken|x|o|x|x| `btcusd` |x| |
 |bitstamp|x|o|x|x|`btcusd` |x| |
