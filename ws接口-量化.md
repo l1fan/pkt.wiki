@@ -9,13 +9,16 @@
     - [资金费率](#资金费率)
 + [其他](#其他)
 
-|  |深度|价格|指数|资金费率|备注|
-|---|---|---|---|---|---|
-|okex|o|o|o|o| 现货`btcusdt`|
-|bybit|o|o|o|o||
-|huobi|o|o|o|o||
-|bitmex|o|o|o|o|仅`btcusd`,`ethusd`|
-|fbinance|o|o|o|o| 合约 `btcusdt`,`ethusdt` |
+| 交易所 |深度|价格|指数|资金费率|现货|期货|备注|
+|---|---|---|---|---|---|---|---|
+|okex|o|o|o|o|`btcusdt`| `btcusd`| |
+|bybit|o|o|o|o|x|`btcusd`| |
+|huobi|o|o|o|o|`btcusdt`|`btcusd`||
+|bitmex|o|o|o|o|x|`btcusd`||
+|fbinance|o|o|o|o|x|`btcusdt`| 期货是金本位 |
+|coinbase|x|o|x|x|`btcusd` |x| |
+|kraken|x|o|x|x| `btcusd` |x| |
+|bitstamp|x|o|x|x|`btcusd` |x| |
 
 ## 连接方式
 两种方式连接：
@@ -35,8 +38,8 @@ redis-cli subscribe "okex:swap:depth:btcusd"
 
 频道格式 `交易所:交易类型:频道:交易对` , 均为小写
 
-如 `okex:swap:depth:btcusd` , `huobi:thisweek:depth:btcusd`
-- 交易所： `okex`,`huobi`,`bybit`,`bitmex`
+如 `okex:swap:depth:btcusd` , `huobi:this_week:depth:btcusd`
+- 交易所： `okex`,`huobi`,`bybit`,`bitmex`,`fbinance`,`coinbase`,`kraken`,`bitstamp`
 - 交易类型： 
     - `index` 指数
     - `this_week` 当周合约
@@ -73,7 +76,7 @@ redis-cli subscribe "okex:swap:depth:btcusd"
 ```json
 {
 "ch": "okex:quarter:trade:btcusd",
-"data": [{"price": 10010, "vol": 100, "amt": 10000, "ts": 1581144270041}],
+"data": {"price": 10010, "vol": 100, "amt": 10000, "ts": 1581144270041},
 "raw": "futures/trade:BTC-USD-200214",
 "ts": 1581144270041
 }
