@@ -88,7 +88,7 @@ redis-cli subscribe "okex:swap:depth:btcusd"
 #### 价格指数
 ```json
 {
-"ch": "okex.index.ticker.btcusd",
+"ch": "okex:index:ticker:btcusd",
 "data": {"price": 12, "ts": 1581144270041}
 }
 ```
@@ -98,7 +98,7 @@ redis-cli subscribe "okex:swap:depth:btcusd"
 #### 资金费率
 ```json
 {
-"ch": "okex.swap.funding.btcusd",
+"ch": "okex:swap:funding:btcusd",
 "data": {"funding": 0.00022993, "estimated": 0.00019, "ts": 1581144270000}
 }
 ```
