@@ -10,16 +10,16 @@
     - [资金费率](#资金费率)
 + [其他](#其他)
 
-| 交易所 |深度|价格|指数|资金费率|现货|期货|备注|
-|---|---|---|---|---|---|---|---|
-|okex|o|o|o|o|`btcusdt`| `btcusd`/`btcusdt`| 期货币/金本位 |
-|bybit|o|o|o|o|x|`btcusd`| |
-|huobi|o|o|o|o|`btcusdt`|`btcusd`||
-|bitmex|o|o|o|o|x|`btcusd`||
-|fbinance|o|o|o|o|`btcusdt`|`btcusdt`| 期货是金本位 |
-|coinbase|x|o|x|x|`btcusd` |x| |
-|kraken|x|o|x|x| `btcusd` |x| |
-|bitstamp|x|o|x|x|`btcusd` |x| |
+| 交易所 |深度|价格|指数|资金费率|现货|交割|永续|备注|
+|---|---|---|---|---|---|---|---|---|
+|okex    |o|o|o|o|`usdt`|o|o| `usd`/`usdt` 合约币/金本位 |
+|bybit   |o|o|o|o|x|x|`usd`|  |
+|huobi   |o|o|o|o|`usdt`|`usd`|`usd`| |
+|bitmex  |o|o|o|o|x|x|`usd`||
+|fbinance|o|o|o|o|`usdt`| `usd` |`usdt`| |
+|coinbase|x|o|x|x|`usd`|x|x|`btcusd` |
+|kraken  |x|o|x|x|`usd`|x|x|`btcusd` |
+|bitstamp|x|o|x|x|`usd`|x|x|`btcusd` |
 
 > 资金费率只在永续合约下存在
 
