@@ -20,6 +20,8 @@
 |kraken|x|o|x|x| `btcusd` |x| |
 |bitstamp|x|o|x|x|`btcusd` |x| |
 
+> 资金费率只在永续合约下存在
+
 ## 连接方式
 两种方式连接：
 + ws连接： `ws://172.21.198.104:10812/ws`
@@ -96,6 +98,7 @@ redis-cli subscribe "okex:swap:depth:btcusd"
 - `ts` 指数价格更新时间
 
 #### 资金费率
+交易类型只能为`swap`，只有永续合约有资金费率
 ```json
 {
 "ch": "okex:swap:funding:btcusd",
