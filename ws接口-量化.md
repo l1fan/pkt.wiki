@@ -16,12 +16,14 @@
 |bybit   |o|o|o|o|x|x|`usd`|  |
 |huobi   |o|o|o|o|`usdt`|`usd`|`usd`| |
 |bitmex  |o|o|o|o|x|x|`usd`||
-|fbinance|o|o|o|o|`usdt`| `usd` |`usdt`| |
+|fbinance|o|o|o|o|`usdt`| `usd` |`usdt`| 合约币种见表格下方 |
 |coinbase|x|o|x|x|`usd`|x|x|`btcusd` |
 |kraken  |x|o|x|x|`usd`|x|x|`btcusd` |
 |bitstamp|x|o|x|x|`usd`|x|x|`btcusd` |
 
 > 资金费率只在永续合约下存在
+>
+> GET `http://172.21.198.104:10812/binance/symbols` 获取币安USDT合约币种列表
 
 ## 连接方式
 两种方式连接：
