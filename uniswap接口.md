@@ -7,7 +7,7 @@
 
 # 接口
 
-服务器地址 http://172.16.8.120:10300 (47.99.146.74)
+服务器地址 http://172.16.8.120:10300
 
 - [搜索币种](#搜索币种)
 - [K线](#K线)
@@ -31,7 +31,8 @@ GET /coins?key={key}
         "percent_change_utc0": 0.01578763713172049,
         "volume_24h_usd": 1001065.2640477903,
         "price_update_at": 1597996879753,
-        "exchange": "uniswap"
+        "exchange": "uniswap",
+        "market_cap": 8743234.234  //市值
     }
     ...
 ]
