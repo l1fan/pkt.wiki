@@ -7,7 +7,7 @@
 
 # 接口
 
-服务器地址 http://172.16.8.120:10300
+服务器地址 http://172.16.8.120:10300 (47.99.146.74)
 
 - [搜索币种](#搜索币种)
 - [K线](#K线)
@@ -68,14 +68,22 @@ GET /klines?symbol={btc}
 - `vol` 成交量，单位USD
 
 ### 价格
+
+获取某个时间的价格
 ```
 GET /price?symbol={BTC}&ts={second}
 ```
+
+获取从某个时间到现在，期间的最高价格
+```
+GET /maxprice?symbol={BTC}&ts={second}
+```
+
 参数
 - `symbol` 币种简称
 - `ts` unix时间戳，单位秒
 
-返回
+价格和最高价格分别的返回结果 
 ```json
 [
     {
@@ -83,12 +91,23 @@ GET /price?symbol={BTC}&ts={second}
         "price":11748.64,
         "symbol":"BTC",
         "fullname":"Bitcoin",
-        "max":11766.25
     }
 ]
 ```
-- `time` 时间戳
-- `price` 该时间戳的价格
+
+```json
+[
+    {
+        "time":1598316262,
+        "max":11748.64,
+        "symbol":"BTC",
+        "fullname":"Bitcoin",
+    }
+]
+```
+- `price` 时间戳参数之前，离其最近的价格
+- `max` 从时间戳参数到当前期间的最高价格
+- `time` 价格/最高价所在的时间戳，非参数时间戳
 - `symbol` 币种
 - `fullname` 币种全称
-- `max` 从该时间戳到当前期间的最高价格
+
