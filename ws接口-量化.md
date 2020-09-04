@@ -114,3 +114,12 @@ redis-cli subscribe "okex:swap:depth:btcusd"
 - `ts` 资金费率结算时间
 
 ## 其他
+### API接口
+缓存推送的ws数据。可查询最新推送的价格，指数和资金费率。 暂不能查询深度
+```
+GET http://172.21.198.104:10812/api/cache?ch={ch}
+```
+参数:
+- ch 要查询的数据频道， 格式同ws订阅
+
+返回格式同ws推送
