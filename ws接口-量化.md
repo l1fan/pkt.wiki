@@ -16,7 +16,7 @@
 |okex    |o|o|o|o|`usdt`|o|o| `usd`/`usdt` 合约币/金本位 |
 |bybit   |o|o|o|o|x|x|`usd`|  |
 |huobi   |o|o|o|o|`usdt`|`usd`|`usd`| |
-|bitmex  |o|o|o|o|x|x|`usd`||
+|bitmex  |o|o|o|o|x|`usd`|`usd`| 交割 季度和次季|
 |fbinance|o|o|o|o|`usdt`| `usd` |`usdt`| 合约币种见表格下方 |
 |coinbase|x|o|x|x|`usd`|x|x|`btcusd` |
 |kraken  |x|o|x|x|`usd`|x|x|`btcusd` |
