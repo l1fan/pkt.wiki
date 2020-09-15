@@ -74,6 +74,29 @@ GET /klines?symbol={btc}
 ```
 GET /price?symbol={BTC}&ts={second}
 ```
+参数
+- `symbol` 币种简称，查询多个币种价格用逗号分隔,如:BTC,ETH,EOS
+- `ts` unix时间戳，单位秒
+
+
+返回
+```json
+[
+    {
+        "time":1598316262,
+        "price":11748.64,
+        "symbol":"BTC",
+        "fullname":"Bitcoin",
+    },
+    {
+        "time":1598316262,
+        "price":389.02,
+        "symbol":"ETH",
+        "fullname":"Ethereum",
+    }
+]
+```
+
 
 获取从某个时间到现在，期间的最高价格
 ```
@@ -85,16 +108,6 @@ GET /maxprice?symbol={BTC}&ts={second}
 - `ts` unix时间戳，单位秒
 
 价格和最高价格分别的返回结果 
-```json
-[
-    {
-        "time":1598316262,
-        "price":11748.64,
-        "symbol":"BTC",
-        "fullname":"Bitcoin",
-    }
-]
-```
 
 ```json
 [
