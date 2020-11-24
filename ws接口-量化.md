@@ -14,10 +14,10 @@
 | 交易所 |深度|价格|指数|资金费率|现货|交割|永续|备注|
 |---|---|---|---|---|---|---|---|---|
 |okex    |o|o|o|o|`usdt`|o|o| `usd`/`usdt` 合约币/金本位 |
-|bybit   |o|o|o|o|x|x|`usd`|  |
-|huobi   |o|o|o|o|`usdt`|`usd`|`usd`| |
+|bybit   |o|o|o|o|x|x|`usd`/`usdt`| usdt只有btc |
+|huobi   |o|o|o|o|`usdt`|`usd`|`usd`/`usdt`| 所有永续币种 |
 |bitmex  |o|o|o|o|x|`usd`|`usd`| 交割 季度和次季|
-|fbinance|o|o|o|o|`usdt`| `usd` |`usdt`| 合约币种见表格下方 |
+|fbinance|o|o|o|o|`usdt`| `usd` |`usd`/`usdt`| 合约币种同官网 |
 |coinbase|x|o|x|x|`usd`|x|x|`btcusd` |
 |kraken  |x|o|x|x|`usd`|x|x|`btcusd` |
 |bitstamp|x|o|x|x|`usd`|x|x|`btcusd` |
