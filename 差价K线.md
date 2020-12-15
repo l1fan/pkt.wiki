@@ -6,6 +6,7 @@
 ## 接口
 - [差价](#差价)
 - [K线](#Kline)
+- [最新K线](#最新kline)
 
 
 ### 差价
@@ -39,7 +40,7 @@ GET http://172.21.198.102:10818/kline?coin=BTC&ex1=BINANCE&ex2=BINANCESWAP&type=
 - `coin` 币种
 - `ex1` 主交易所
 - `ex2` 副交易所
-- `type` kline间隔 `1m`,`5m`,`1h`,`4h`
+- `type` kline间隔 `1m`,`5m`,`1h`,`6h`
 - `start` 开始时间戳, 单位s
 - `end` 结束时间戳, 单位s
 
@@ -52,3 +53,23 @@ GET http://172.21.198.102:10818/kline?coin=BTC&ex1=BINANCE&ex2=BINANCESWAP&type=
 ]
 ```
 - 按数组顺序为 [`时间`,`开盘价`,`最高价`,`最低价`,`收盘价`]
+
+### 最新K线
+请求所有币种-主交易所-副交易所K线
+```
+GET http://172.21.198.102:10818/kline/latest/1m
+```
+路径参数
+- 最后路径`1m`,`5m`,`1h`,`6h`
+
+返回结果
+```json
+[
+    {
+       tags: ["coin":"AAVE","ex1":"BINANCE","ex2":"HUOBISTOCK"],
+       values: ["2020-12-15T10:35:00Z",0.0693,0.0693,0.0693,0.0693]
+    },
+    ...
+]
+```
+字段同上面接口
