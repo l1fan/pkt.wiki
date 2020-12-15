@@ -79,8 +79,8 @@ GET http://172.21.198.102:10818/kline/latest?type=1m&coin=BTC&ex1=BINANCE&ex2=BI
 ```
 GET http://172.21.198.102:10818/kline/latest/all?type=1m
 ```
-路径参数
-- 最后路径`1m`,`5m`,`1h`,`6h`
+请求参数
+- `type` kline间隔 `1m`,`5m`,`1h`,`6h`
 
 返回结果
 ```json
